@@ -1,1 +1,3 @@
-Welcome to the NewCoin wiki!
+Welcome to the rippled documentation wiki!
+
+You'll have better luck visiting [our real wiki](https://ripple.com/wiki), though.
