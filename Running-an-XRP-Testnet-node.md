@@ -2,7 +2,7 @@ _([Documentation](https://developers.ripple.com/connect-your-rippled-to-the-xrp-
 
 Want to run rippled in testnet mode?
 
-You can! Here's how to configure your server to connect to the [XRP Test Net](https://developers.ripple.com/xrp-test-net-faucet.html).
+You can! Here's how to configure your server to connect to the [XRP Test Net](https://xrpl.org/xrp-testnet-faucet.html).
 
 1. In `rippled.cfg`, change the `[ips]` stanza:
 ```
