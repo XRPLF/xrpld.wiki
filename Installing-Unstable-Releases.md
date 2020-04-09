@@ -1,3 +1,5 @@
+# Installing or upgrading to an unstable (beta or release candidate, RC) release of rippled
+
 rippled release candidates and betas can usually be installed in the following ways:
 
 1. Build from source: https://github.com/ripple/rippled
