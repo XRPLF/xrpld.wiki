@@ -16,3 +16,17 @@ auto keylet = keylet::negativeUNL();
 auto key = keylet.key;                                                                                
 JLOG(m_journal.info()) << "nunl key : " << strHex(key);
 ```
+
+***
+
+# NFT Token IDs
+
+There was a possibility of predicting NFT token IDs by using the sequence. Most NFT brokers look at the created/modified node and compare final/previous fields - in order to get the tokenID after mint. This has become the standard way of getting the newly-minted tokenID.
+
+A snapshot of one week of NFT sales volumes:
+
+| Broker | Sales count | Sales volume (thousands of XRP) |
+| - | - | - |
+| xrp.cafe | 1,048 | 536 |
+| onXRP | 887 | 357 |
+| nftmaster | 20 | 0.02 |
