@@ -1,5 +1,9 @@
 This page is a work in progress and you should feel free to update it!
 
+rippled follows a git-flow branching model: https://datasift.github.io/gitflow/IntroducingGitFlow.html
+
+A beta release reflects a synchronization point during development towards a release. The beta release should have no known defects based on unit tests and local development, but has not yet gone through extensive integration testing, nor testing in the "real world" in public networks (e.g. Mainnet and parallel networks / altnets).
+
 ## Pre-release
 
 - [ ] Your changes should be on a branch.
