@@ -16,7 +16,8 @@ A beta release reflects a synchronization point during development towards a rel
 ## Release
 
 - [ ] In the release notes, ensure there is a dedicated section outlining the names of new amendments that are introduced.
-- [ ] Bump the version number with a commit that has the message: "Set version to <VERSION>" ([example](https://github.com/XRPLF/rippled/commit/ba3c0e51455a88d76d90b996f20c0f102ac3f5a0)). Include the release notes (`RELEASENOTES.md`) in this commit.
+- [ ] Share release notes with the docs team.
+- [ ] Bump the version number with a commit that has the message: "Set version to <VERSION>" ([example](https://github.com/XRPLF/rippled/commit/ba3c0e51455a88d76d90b996f20c0f102ac3f5a0)). You may include the release notes (`RELEASENOTES.md`) in this commit.
 - [ ] Commit and push to github (develop, release, master if a stable release).
 - [ ] Create a [release on github](https://github.com/ripple/rippled/releases) with an appropriate tag name (the version number).
 - [ ] Post the release notes on the XRPL Dev Blog.
