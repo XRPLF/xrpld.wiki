@@ -1,3 +1,6 @@
+* Potentially helpful advice for [building on Apple Silicon (arm64, M1, M2)](https://github.com/XRPLF/rippled/issues/4480#issuecomment-1489391796)
+
+
 If you run into conan errors:
 ```
 grpc-proto/cci.20220627: WARN: Build folder /home/user/.conan/data/grpc-proto/cci.20220627/_/_/build/0623b89cdfdcdc89b2ee9f15778d9510adc21398
