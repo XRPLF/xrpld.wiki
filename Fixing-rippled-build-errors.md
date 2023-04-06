@@ -1,3 +1,32 @@
+When running:
+```
+conan install .. --output-folder . --build missing --settings build_type=Release
+```
+You may get this error:
+```
+CMake Error at CMakeLists.txt:49 (project):
+  The CMAKE_CXX_COMPILER:
+
+    <path>
+
+  is not a full path and was not found in the PATH.
+
+  Tell CMake where to find the compiler by setting either the environment
+  variable "CXX" or the CMake cache entry CMAKE_CXX_COMPILER to the full path
+  to the compiler, or to the compiler name if it is in the PATH.
+```
+
+You need to give the path to the compiler. In the instructions, `<path>` is just a placeholder. To set the compiler path, run the command that set it. It's in your profile. To see it, run `conan profile show default`.
+
+In the following command, `<path>` must be replaced with the path to the compiler, before you execute the command.
+```
+conan profile update 'conf.tools.build:compiler_executables={"c": "<path>", "cpp": "<path>"}' default
+```
+
+
+***
+
+
 * Potentially helpful advice for [building on Apple Silicon (arm64, M1, M2)](https://github.com/XRPLF/rippled/issues/4480#issuecomment-1489391796)
 
 
