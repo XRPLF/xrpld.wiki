@@ -1,3 +1,89 @@
+# Troubleshooting Guide: Build Errors with Conan, Boost and rippled 
+
+## Error: Boost 1.77.0 Build Failed
+
+### Step 1: Confirm Conan Version
+
+Check the version of Conan you are using. Conan v2.x has known issues, so make sure you're using a version like 1.56. Use the following command to check your Conan version:
+```bash
+conan --version
+```
+
+### Step 2: Confirm Your Conan Profile
+
+Check the configuration of your default profile. This is an example command to show your default profile:
+```bash
+conan profile show default
+```
+Make sure the `compiler`, `compiler.version`, `compiler.libcxx`, `build_type`, and `compiler.cppstd` fields match your environment's requirements.
+
+### Step 3: Verify Your Error Message
+
+Make sure you are posting the full error message for better troubleshooting. If the error message is too long, consider using a service like Gist to share it.
+
+### Step 4: Check Your Architecture Settings
+
+If you are building on a machine with a different architecture (e.g., Mac M1), verify that your Conan profile has the correct architecture settings.
+
+### Step 5: Review Previous Issues
+
+Look for similar issues in the project's issue tracker. You might find helpful solutions or workarounds there.
+
+### Step 6: Adjust Conan Profile
+
+Try updating your Conan profile with these commands:
+```bash
+conan profile update 'options.boost:extra_b2_flags="define=BOOST_ASIO_HAS_STD_INVOKE_RESULT"' default
+conan profile update 'env.CFLAGS="-DBOOST_ASIO_HAS_STD_INVOKE_RESULT"' default
+conan profile update 'env.CXXFLAGS="-DBOOST_ASIO_HAS_STD_INVOKE_RESULT"' default
+conan profile update 'conf.tools.build:cflags+=["-DBOOST_ASIO_HAS_STD_INVOKE_RESULT"]' default
+conan profile update 'conf.tools.build:cxxflags+=["-DBOOST_ASIO_HAS_STD_INVOKE_RESULT"]' default
+```
+Then, try to install Boost again:
+```bash
+conan install boost/1.77.0@ --build
+```
+
+## Error: Could Not Find Conan Toolchain File
+
+### Step 7: Confirm Directory 
+
+Ensure you're running the command from the correct directory. If you're following the Rippled build instructions, you should be in the `.build` directory.
+
+### Step 8: Check Directory Contents
+
+Review the contents of your directory. You should see files like `conan.lock`, `conanbuildinfo.txt`, `conaninfo.txt`, and `graph_info.json`.
+
+### Step 9: Inspect Toolchain File
+
+Check if the toolchain file exists and if its path is correct. Use commands like `ls -ld build`, `ls -ld build/generators`, and `ls -l build/generators/conan_toolchain.cmake` to verify.
+
+### Step 10: Pass Absolute Path to CMake
+
+If the relative path isn't working, try passing an absolute path to the CMake command like so:
+```bash
+cmake -DCMAKE_TOOLCHAIN_FILE:FILEPATH=$(pwd)/build/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Debug ..
+```
+
+## Error: Failed to Read rippled Configuration
+
+### Step 11: Validate rippled Execution
+
+If you encounter errors when running the rippled executable, double-check the error message. A common issue is the absence of configuration files or directories. 
+
+### Step 12: Create Necessary Directories and Files
+
+Ensure that the directories and files mentioned in the error message exist. For example, you might need to create `/etc/opt/ripple/` and add the `rippled.cfg` file to it:
+```bash
+sudo mkdir -p /etc/opt/ripple/
+sudo cp /path/to/your/rippled.cfg /etc/opt/ripple/
+```
+Now, try running your rippled executable again.
+
+
+***
+
+
 When running:
 ```
 conan install .. --output-folder . --build missing --settings build_type=Release
