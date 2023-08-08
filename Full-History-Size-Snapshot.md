@@ -1,3 +1,24 @@
+[Clio](https://github.com/XRPLF/clio) provides full history.
+
+As of August 4, 2023, the sizes of the databases for Mainnet (aka livenet) were as follows.
+
+```
+781G	objects
+366G	successor
+255G	diff
+234G	account_tx
+130G	transactions
+100G	ledger_transactions
+14G	ledgers
+6.8G	ledger_hashes
+378M	nf_token_transactions
+188M	nf_tokens
+21M	issuer_nf_tokens
+30K	ledger_range
+```
+
+***
+
 Acquiring full history from scratch via the peer-to-peer network is very slow. A faster method is to download a snapshot of the required data files.
 
 There are two types of full history:
