@@ -1,3 +1,43 @@
+## Build errors using clang 15 (macOS)
+
+Try this Conan profile:
+
+```
+[settings]
+os=Macos
+os_build=Macos
+arch=armv8
+arch_build=armv8
+compiler=apple-clang
+compiler.version=15
+compiler.libcxx=libc++
+build_type=Release
+compiler.cppstd=20
+[options]
+[build_requires]
+[env]
+CXXFLAGS=-DBOOST_ASIO_DISABLE_CONCEPTS
+[conf]
+tools.build:cxxflags+=["-DBOOST_ASIO_DISABLE_CONCEPTS"]
+```
+
+1. Copy the profile
+2. Remove your build directory
+3. Start over from `mkdir .build` step
+
+Don't need to remove Conan cache.
+
+This successfully builds 77e0912a0e4ecf69ce62ce4b102e4bc2f234df50, version string 2.0.0-b1.
+
+There may be a warning during linking:
+
+```
+ld: warning: ignoring duplicate libraries: '-lc++'
+```
+
+The ld warning may be an Apple bug: https://github.com/getsentry/sentry-cocoa/issues/3122
+
+
 # Troubleshooting Guide: Build Errors with Conan, Boost and rippled 
 
 ## Error: Boost 1.77.0 Build Failed
