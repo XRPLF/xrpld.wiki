@@ -29,7 +29,7 @@ InstalledDir:/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.
 ```
 
 Solutions:
-- Edit the `~/.conan/settings.yml` file.
+- Edit the `~/.conan/settings.yml` file. Append "15" into the allowed versions of the apple-clang compiler. It can be found in the last few lines of the file.
   - With this solution, you can use Conan version 1.55.0 or conan 1.59.0.
 - Alternatively, you can update Conan. See https://docs.conan.io/en/1.61/faq/troubleshooting.html#error-invalid-setting
   - `pip install --upgrade 'conan<2'`
