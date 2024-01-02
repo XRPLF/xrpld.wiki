@@ -1,4 +1,4 @@
-When running rippled as a validator, disk usage can grow unbounded if the server is not correctly configured to use online_delete.
+When running `rippled` (whether as a validator or not), disk usage grows unbounded if the server is not configured to use `online_delete`.
 
 For example, after a number of years, disk use could reach more than 3.9 TB.
 
@@ -190,3 +190,12 @@ After this finishes, however, 3TB or so will be freed up under nudb subdirectory
 `# grep SHAMapStore /var/log/rippled/debug.log`
 
 One last thing, set the deletion interval to something like a day. That should get rid of those Missing node errors. Something like 19000 or 20000 should do it.
+
+***
+
+Regarding SHAMapStore-related errors in `debug.log`:
+```
+2023-Sep-16 23:20:09.776223114 UTC SHAMapStore:WRN Waiting 5s for node to stabilize. state: connected. age 2s
+```
+
+If you're seeing a bunch of these messages (as opposed to a few every once in a while), then it means that your server is having trouble keeping up with the network under the extra load related to the deletion process. That almost always means your hardware is not powerful enough, frequently because of insufficient IOPS on your hard storage.
