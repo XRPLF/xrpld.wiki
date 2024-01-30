@@ -16,6 +16,7 @@ A beta release reflects a synchronization point during development towards a rel
 ## Release
 
 - [ ] In the release notes, ensure there is a dedicated section outlining the names of new amendments that are introduced.
+- [ ] Try to credit issue reporters on a best-effort basis. As there is no automatic tracking of reporters, this is a manual process and prone to errors. But in general, we make every effort to give credit to reporters of valid issues.
 - [ ] Share release notes with the docs team.
 - [ ] Bump the version number with a commit that has the message: "Set version to <VERSION>" ([example](https://github.com/XRPLF/rippled/commit/ba3c0e51455a88d76d90b996f20c0f102ac3f5a0)). You may include the release notes (`RELEASENOTES.md`) in this commit.
 - [ ] Commit and push to github (`develop`, `release`. And for a stable release, `master` as well).
