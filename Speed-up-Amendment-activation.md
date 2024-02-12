@@ -7,3 +7,9 @@ The parameter is set here: https://github.com/XRPLF/rippled/blob/develop/src/rip
 This can be set in the `rippled.cfg` config file with `[amendment_majority_time]`.
 
 The format must be: `[0-9]+ [minutes|hours|days|weeks]`
+
+Due to the interval of flag ledgers, `amendment_majority_time` should be set to `15 minutes` or longer. Common values used on past test networks include `30 minutes` and `48 hours`. As mentioned above, the default is `2 weeks`, ensuring node/validator operators typically have at least 2 weeks to avoid being amendment blocked.
+
+Use [rippled feature [feature name] accept](https://xrpl.org/feature.html) to enable. Use `rippled feature` to check when it is enabled.
+
+Parallel (including test) networks should use a random, unused `network_id` > 1024. Transactions for that network must include the matching [NetworkID](https://xrpl.org/transaction-common-fields.html#networkid-field).
