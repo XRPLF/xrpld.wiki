@@ -17,3 +17,7 @@ rippled --start --net --conf /etc/opt/ripple/rippled.cfg
 
 - Once the network is going, restarting `rippled` without `--start` should be fine.
 - Running it with `-a` could get the amendments enabled from the start. But just using `--start` should be enough.
+
+## Background context on Amendments
+
+In the `rippled.cfg` config file, the `[amendments]` stanza was introduced for servers to list the amendments they want to support. Originally (2015-2016), this meant you are "voting" for it. Amendments are requests/instructions to enable features. Amendments are a way to coordinate _when_ features enable (so that all nodes enable a feature at the same time), but on the other hand, the `[features]` stanza does **not** impact amendments; instead, it forces (or assumes) certain features to be enabled.
