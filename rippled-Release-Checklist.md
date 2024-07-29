@@ -19,7 +19,9 @@ A beta release reflects a synchronization point during development towards a rel
 - [ ] Try to credit issue reporters on a best-effort basis. As there is no automatic tracking of reporters, this is a manual process and prone to errors. But in general, we make every effort to give credit to reporters of valid issues.
 - [ ] Share release notes with the docs team.
 - [ ] Bump the version number with a commit that has the message: "Set version to <VERSION>" ([example](https://github.com/XRPLF/rippled/commit/ba3c0e51455a88d76d90b996f20c0f102ac3f5a0)). You may include the release notes (`RELEASENOTES.md`) in this commit.
-- [ ] Commit and push to github (`develop`, `release`. And for a stable release, `master` as well).
+- [ ] Open "Proposed x.y.z" PR ([example](https://github.com/XRPLF/rippled/pull/5037)).
+- [ ] Have team members complete release checks: on all supported OSes, ensure tests pass and syncing works.
+- [ ] Fast-forward merge the PR branch and push to github (`develop`, `release`. And for a stable release, `master` as well).
 - [ ] Create a [release on github](https://github.com/ripple/rippled/releases) with an appropriate tag name (the version number).
 - [ ] Post the release notes on the XRPL Dev Blog (with docs team).
 - [ ] Open a PR to update [the docs](https://github.com/ripple/xrpl-dev-portal) as appropriate.
