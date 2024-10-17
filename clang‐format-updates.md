@@ -26,38 +26,20 @@ $ clang-format --version
 Ubuntu clang-format version 18.1.3 (1ubuntu1)
 ```
 5. reformat source files in your branch with clang-format 18.1.3 and updated settings
+```
 $ find include src -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.ipp' \) -exec clang-format -i {} +
+```
 6. commit new formatting (with signature)
+```
 $ git commit -m "Reformat code with clang-format-18" -S -i include/ src/
-7. actually merge develop into your branch, should be easy
+```
+7. actually merge develop into your branch. should merge cleanly.
+```
 $ git merge --no-ff develop -S
-4 replies
+```
 
+If you have the pre-commit hook on your machine, after you have brought both `.clang-format` and `.pre-commit-config.yaml` up-to-date with `develop` (e.g. you have merged with or rebased on `develop`), you can just run: `pre-commit run --all-files`
 
-Mayukha Vadari
-:spiral_calendar_pad:  [Today at 7:24 AM](https://ripple-enterprise.slack.com/archives/C02GE9NBA/p1729175076773739?thread_ts=1729174909.492899&cid=C02GE9NBA)
-If you have the pre-commit hook on your machine, I believe pre-commit run --all-files will also do the trick
-:tada:
-1
-
-
-
-Bronek Kozicki
-  [Today at 7:26 AM](https://ripple-enterprise.slack.com/archives/C02GE9NBA/p1729175198412149?thread_ts=1729174909.492899&cid=C02GE9NBA)
-I think in this case you need to bring both  .clang-format  and .pre-commit-config.yaml from develop branch first
-
-
-Mayukha Vadari
-:spiral_calendar_pad:  [Today at 7:27 AM](https://ripple-enterprise.slack.com/archives/C02GE9NBA/p1729175249366549?thread_ts=1729174909.492899&cid=C02GE9NBA)
-True, that command would be after merging/rebasing on top of develop
-:+1::skin-tone-2:
-1
-
-
-
-Bronek Kozicki
-  [Today at 7:34 AM](https://ripple-enterprise.slack.com/archives/C02GE9NBA/p1729175686347389?thread_ts=1729174909.492899&cid=C02GE9NBA)
-but then merging can be potentially a little tricky, if you do not reformat your sources first. Which is why this instruction.
-
+The earlier instructions are still useful if merging is tricky because your sources haven't been reformatted yet.
 
 credit to Bronek.
