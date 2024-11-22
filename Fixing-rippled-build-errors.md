@@ -1,3 +1,36 @@
+# Timed Builds
+
+1. First, cd rippled [or where you have rippled cloned]
+   ```
+   git checkout 2.2.3
+2. Remove all old artifacts.
+   ```
+   rm -rf .build
+   mkdir .build
+   cd .build
+3. Set up Conan. [configure conan, see BUILD.md]
+   ```
+   START=$(date +%s) && \
+   conan install .. --output-folder . --build missing --settings build_type=Debug && \
+   END=$(date +%s) && \
+   echo "Setting up Conan took $((END-START)) seconds"
+4. Configure cmake.
+   ```
+   cmake -DCMAKE_TOOLCHAIN_FILE:FILEPATH=build/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Debug -Dxrpld=ON -Dtests=ON ..
+5. Build rippled.
+   ```
+   START=$(date +%s) && \
+   cmake --build . -j $(nproc) && \
+   END=$(date +%s) && \
+   echo "Building rippled took $((END-START)) seconds"
+6. Test rippled. Note that on MacOS the unit tests fail when enabling parallelization, so we set the job count explicitly to 1.
+   ```
+   START=$(date +%s) && \
+   ./rippled --unittest --unittest-jobs $(if [ $(uname) = 'Darwin' ]; then echo '1'; else echo "$(nproc)"; fi) && \
+   END=$(date +%s) && \
+   echo "Testing rippled took $((END-START)) seconds"
+You can alternatively skip steps 2-4 and just run "cmake --build . --target clean" instead.
+
 ## Build errors using clang 15 (macOS)
 
 Try this Conan profile:
