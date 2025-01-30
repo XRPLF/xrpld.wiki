@@ -15,8 +15,8 @@ Syncing_transitions |  
 Tracking_transitions |  
 Full_transitions |  
 Peer_Disconnects | The number of times a peer disconnects from the server
-Bug Fixes |  
+**Bug Fixes** |  
 Report queue time and execute time together | The amount of time that a job was queued and the amount of time it took to execute were reported under different conditions. This fix reports them together always.
 Gauges Reported as Gauges | Gauges were being reported as counters due to a typo. This fix reports them as Gauges
-In Progress |  
+**In Progress** |  
 Traffic Metrics (there are 164 of these) |  
