@@ -7,7 +7,7 @@ MPTokens will be an improved token mechanism on the ledger.
 ## Specification Overview
 
 - **Specification Reference:**  
-  The detailed specification is available in the public repository (e.g., the XLS-0033d specification).  
+  The detailed specification is available here: https://github.com/XRPLF/XRPL-Standards/tree/master/XLS-0033d-multi-purpose-tokens#readme
   - **Key Components:**
     - **MPTokenIssuance:**  
       Tracks the overall token (e.g., a USD stablecoin) and defines its properties, including regulatory features and metadata.
