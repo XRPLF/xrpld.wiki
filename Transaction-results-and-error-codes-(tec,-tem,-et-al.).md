@@ -1,7 +1,7 @@
 ## tecNO_ENTRY vs tecOBJECT_NOT_FOUND
 
-`tec_ENTRY`: "cannot find the primary ledger object on which the transaction is being attempted"
-`tec_OBJECT_NOT_FOUND`: "cannot find the other object needed to complete the transaction"
+* `tec_ENTRY`: "cannot find the primary ledger object on which the transaction is being attempted"
+* `tec_OBJECT_NOT_FOUND`: "cannot find the other object needed to complete the transaction"
 
 Other error codes which need documentation, explanation, and differentiation:
 
