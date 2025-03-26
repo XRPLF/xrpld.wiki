@@ -1,3 +1,16 @@
+## tecNO_ENTRY vs tecOBJECT_NOT_FOUND
+
+`tec_ENTRY`: "cannot find the primary ledger object on which the transaction is being attempted"
+`tec_OBJECT_NOT_FOUND`: "cannot find the other object needed to complete the transaction"
+
+Other error codes which need documentation, explanation, and differentiation:
+
+- temMALFORMED and temINVALID
+- tefINTERNAL vs tecINTERNAL
+
+Note, `tec` codes are favored because we want to charge the tx sender a fee for the cost they imposed on the network by signing and submitting the tx. Other codes are used when the tx is invalid in a way that prevents a fee from being correctly/accurately assessed.
+
+
 ## Under what circumstances would an `EscrowCreate` transaction fail with a `tecNO_PERMISSION` code?
 
 - It's usually because of time
