@@ -31,3 +31,7 @@ The path dry error may occur in one of the following scenarios:
 - Solution: Send another currency or enable the correct trust line at the destination address.
 
 For more information, see: https://support.xumm.app/hc/en-us/articles/4405655710482-Trustline-Troubleshooting-tecPATH-DRY-
+
+## Transaction Lifecycle
+
+The process of converting the transaction from json (or serialized) to an `STTx` runs it through the template validation. By the time a transaction hits `calculateBaseFee`, it has already gone through basic validation. Thus, you can assume that `soeREQUIRED` fields are included.
