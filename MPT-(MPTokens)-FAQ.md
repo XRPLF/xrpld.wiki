@@ -101,3 +101,9 @@ MPTokens will be an improved token mechanism on the ledger.
 
 **Q5: What are the planned enhancements for future versions of MPTokens?**  
 - **A:** Future iterations (MPT V2) are expected to introduce support for decentralized exchange (DEX) functionalities and escrow capabilities.
+
+--
+
+MPTs were previously referred to as CFTs (Compact Fungible Tokens). 
+- It provides fixed point representation of amounts.
+- Markus T also suggested augmenting existing RippleState functionality to support fixed point amounts.
