@@ -1,3 +1,7 @@
+Fee escalation documentation: https://github.com/XRPLF/rippled/blob/develop/src/xrpld/app/misc/FeeEscalation.md
+
+---
+
 The `[transaction_queue]` section in `rippled.cfg` impacts the behavior of [Fee Escalation](https://github.com/XRPLF/rippled/blob/release/src/ripple/app/misc/FeeEscalation.md). https://github.com/XRPLF/rippled/blob/350d213ee8a709e0ed417da0f081291ed411480a/cfg/rippled-example.cfg#L528
 
 Example:
