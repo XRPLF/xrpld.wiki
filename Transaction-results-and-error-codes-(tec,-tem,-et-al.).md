@@ -1,3 +1,11 @@
+## Smart Escrows
+
+Your WASM code can modify/update data but not release the escrow. To do this, return 0 or a negative number (i.e., `<= 0`).
+
+https://github.com/XRPLF/xrpl-dev-portal/pull/3078
+
+To avoid confusion, I recommend not saying that the transaction "failed". The `f` in `tef` is failed. We can say that the transaction was `tecWASM_REJECTED`, so the escrow did not finish, but the code was still executed, and any side effects (i.e., modifications to state) were made.
+
 ## tecNO_ENTRY vs tecOBJECT_NOT_FOUND
 
 * `tec_ENTRY`: "cannot find the primary ledger object on which the transaction is being attempted"
