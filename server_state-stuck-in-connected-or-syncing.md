@@ -35,3 +35,14 @@ Ensure that rippled has permission to write to the path (e.g. `/var/lib/rippled/
 3. Start the server
 
 Under typical conditions, rippled should reach `"server_state" : "full",` within a few minutes.
+
+
+***
+
+## Server Monitoring
+
+You should consider setting up a Grafana dashboard to track the following:
+- peers
+- peer_disconnects
+- peer_disconnects_resources
+- I/O service threads
