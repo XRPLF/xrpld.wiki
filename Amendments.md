@@ -17,3 +17,21 @@ These sections can be useful when running independent test networks or using sta
 # What are "Obsolete" amendments?
 
 "Obsolete" amendments have had their conditional code removed. In some cases (like "Escrow"), this means the amendment is permanently enabled (and cannot be vetoed). In the "feature" API response, "enabled": false is misleading; the amendment could actually be permanently enabled, but retired. In other words, the code is always-on because the pre-amendment code has been retired.
+
+# Considerations when developing amendments
+
+1. Does this change affect transaction processing?
+2. Does this change affect ledger objects?
+3. Does this change affect anything else about the binary format and hash of the ledger?
+  - Remember, the only way to change the ledger is with a transaction (including pseudo-transactions)
+4. Does this change affect which transactions get into the consensus set?
+5. What should be invariants for the ledger entries?
+6. How much computation does the transaction consume?
+7. How much data space does the transaction use?
+  - Based on the above, what should the fee for the new/modified transaction(s) be?
+8. Does any transaction involve transferring funds from one party to another?
+  - Consider Deposit Auth
+9. Should any transaction be disallowed from inclusion in a Batch transaction?
+  - Currently, only Batch transactions are disallowed, so you can't nest them
+10. Should any transaction be excluded from account permissions delegation?
+  - Currently, AccountSet, SetRegularKey, SignerListSet, and AccountDelete are excluded
