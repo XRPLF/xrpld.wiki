@@ -20,13 +20,3 @@ The following terminology changes have been suggested.
 ## `Upvote`
 * Formerly `support`
 * Why: Reduce confusion and ambiguity with servers that code-wise support an amendment but currently do not want the amendment to activate
-
-## [`LedgerEntryID`](https://github.com/ripple/rippled/issues/3649)
-* Formerly `index` or `LedgerIndex`
-* Why: Reduce confusion between `ledger_index`, `index`, and `LedgerIndex`. `ledger_index` and `LedgerIndex` often appear very close to one another in a single API response despite having different data types and referring to totally different things. Also, a single API response may use both `LedgerIndex` and `index` to refer to the same thing, on top of using `ledger_index` to refer to something different.
-
-| Old name | New Name | Used In |
-|---------------|----------------|---------------------------------------|
-| `index`     | `LedgerEntryID`   | Serialization of ledger entry objects, including from API **responses** from account_info, account_objects, ledger (in the state data returned with `accounts: true` or `full: true`), ledger_data¹, ledger_entry, and book_offers. |
-| `LedgerIndex` | `LedgerEntryID`  | Serialization of transaction metadata in all places that occurs. |
-| `index`    | `entry_id` | In [ledger_entry](https://xrpl.org/ledger_entry.html) **requests** |
