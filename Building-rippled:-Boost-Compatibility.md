@@ -1,1 +1,0 @@
-See https://github.com/XRPLF/rippled/blob/develop/BUILD.md
